@@ -1,7 +1,7 @@
 <?php
 /*
  * mesas.php
- * Lista todas as mesas cadastradas — página pública (quem não logou também
+ * Lista todas as mesas cadastradas - página pública (quem não logou também
  * vê as mesas, só não consegue jogar). Quem está logado ganha botões de
  * jogar, editar e excluir em cada card.
  */

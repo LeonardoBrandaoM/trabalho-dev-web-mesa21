@@ -1,7 +1,7 @@
 <?php
 /*
  * cadastro.php
- * Tela de criação de conta — o "Create" de jogadores no CRUD. Valida os
+ * Tela de criação de conta - o "Create" de jogadores no CRUD. Valida os
  * dados no servidor (nunca confiar só na validação do navegador), confere
  * se o e-mail já existe e, se tudo certo, insere o jogador e já loga ele.
  */
@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($st->fetch()) {
             $erro = 'Este e-mail já está cadastrado.';
         } else {
-            // CREATE — grava a senha com hash (nunca em texto puro) e já
+            // CREATE - grava a senha com hash (nunca em texto puro) e já
             // deixa o jogador logado, sem precisar passar pelo login de novo.
             $st = $pdo->prepare('INSERT INTO jogadores (nome, email, senha_hash) VALUES (?, ?, ?)');
             $st->execute([$nome, $email, password_hash($senha, PASSWORD_DEFAULT)]);

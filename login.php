@@ -3,7 +3,7 @@
  * login.php
  * Tela de login. Busca o jogador pelo e-mail e confere a senha com
  * password_verify (comparando com o hash salvo, nunca com texto puro).
- * Se bater, guarda o id e o nome na sessão — é isso que o resto do site usa
+ * Se bater, guarda o id e o nome na sessão - é isso que o resto do site usa
  * pra saber "quem está jogando agora".
  */
 require 'config.php';

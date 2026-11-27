@@ -1,6 +1,6 @@
 /*
  * js/jogo.js
- * Esse script não sabe as regras do 21 — ele só manda a ação que o jogador
+ * Esse script não sabe as regras do 21 - ele só manda a ação que o jogador
  * escolheu (iniciar, pedir, parar) pro api/jogo.php e redesenha a tela com
  * o que o servidor respondeu. Quem decide cartas e resultado é sempre o
  * PHP; aqui é só interface.

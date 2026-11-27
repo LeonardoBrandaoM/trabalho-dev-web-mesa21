@@ -1,5 +1,5 @@
 <?php
-// excluir_conta.php — não tem tela própria, é chamado pelo botão "Excluir
+// excluir_conta.php - não tem tela própria, é chamado pelo botão "Excluir
 // minha conta" do perfil.php (via POST, pra não excluir sem querer com um
 // link clicado por engano). Apaga o jogador e derruba a sessão.
 require 'config.php';

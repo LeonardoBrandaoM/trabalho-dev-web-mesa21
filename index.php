@@ -1,9 +1,9 @@
 <?php
-// index.php — Home do site. Página pública, sem lógica própria: só mostra
+// index.php - Home do site. Página pública, sem lógica própria: só mostra
 // a chamada pro jogo e três cartões explicando a ideia. O botão "Jogar agora"
 // já manda direto pra lista de mesas se o jogador já estiver logado.
 require 'config.php';
-$titulo = 'Home — Mesa 21';
+$titulo = 'Home - Mesa 21';
 require 'partials/header.php';
 ?>
 <div class="p-5 mb-4 bg-black rounded-3 text-center">

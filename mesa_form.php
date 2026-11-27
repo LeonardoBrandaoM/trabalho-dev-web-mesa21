@@ -1,7 +1,7 @@
 <?php
 /*
  * mesa_form.php
- * Um formulário só pra criar E editar mesa — se vier um "id" (por GET, ao
+ * Um formulário só pra criar E editar mesa - se vier um "id" (por GET, ao
  * abrir, ou por POST, ao salvar), é edição; se não vier, é mesa nova. Essa
  * é a página de Create/Update de mesas no CRUD.
  */
@@ -20,19 +20,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nome = trim($_POST['nome'] ?? '');
     $min  = (int)($_POST['aposta_min'] ?? 0);
     $max  = (int)($_POST['aposta_max'] ?? 0);
-    // Se o valor da cor não for um hex válido, cai no verde padrão — evita
+    // Se o valor da cor não for um hex válido, cai no verde padrão - evita
     // salvar lixo no banco vindo de alguém mexendo no HTML
     $cor  = preg_match('/^#[0-9a-fA-F]{6}$/', $_POST['cor_feltro'] ?? '') ? $_POST['cor_feltro'] : '#1b6b3a';
     if ($nome === '' || $min < 1 || $max < $min) {
         $erro = 'Informe um nome e apostas válidas (mínima ≥ 1 e máxima ≥ mínima).';
         $m = ['nome' => $nome, 'aposta_min' => $min, 'aposta_max' => $max, 'cor_feltro' => $cor];
     } elseif ($id) {
-        // UPDATE — já existia, então atualiza a linha
+        // UPDATE - já existia, então atualiza a linha
         $pdo->prepare('UPDATE mesas SET nome = ?, aposta_min = ?, aposta_max = ?, cor_feltro = ? WHERE id = ?')
             ->execute([$nome, $min, $max, $cor, $id]);
         header('Location: mesas.php'); exit;
     } else {
-        // CREATE — não tinha id, então é mesa nova
+        // CREATE - não tinha id, então é mesa nova
         $pdo->prepare('INSERT INTO mesas (nome, aposta_min, aposta_max, cor_feltro) VALUES (?, ?, ?, ?)')
             ->execute([$nome, $min, $max, $cor]);
         header('Location: mesas.php'); exit;

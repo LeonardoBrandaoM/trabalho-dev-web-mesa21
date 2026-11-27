@@ -1,5 +1,5 @@
 <?php
-// sobre.php — "Quem somos". Página pública e estática, sem consulta ao
+// sobre.php - "Quem somos". Página pública e estática, sem consulta ao
 // banco: só apresenta a dupla e o contexto da disciplina.
 require 'config.php';
 $titulo = 'Quem somos';

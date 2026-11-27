@@ -1,7 +1,7 @@
 <?php
 /*
  * api/jogo.php
- * Esse arquivo é o "motor" do jogo de 21. Não desenha nada na tela — ele só
+ * Esse arquivo é o "motor" do jogo de 21. Não desenha nada na tela - ele só
  * recebe uma ação em JSON (vinda do fetch do jogo.js) e devolve o estado
  * atualizado da mão, também em JSON. O baralho e as cartas de cada mão
  * ficam guardados na SESSÃO do servidor, nunca no navegador. Assim, se
@@ -16,12 +16,12 @@
 require '../config.php';
 header('Content-Type: application/json');
 
-// Atalho pra responder em JSON e já encerrar o script — evita repetir
+// Atalho pra responder em JSON e já encerrar o script - evita repetir
 // json_encode/exit em cada ação abaixo.
 function responder($dados, $codigo = 200) { http_response_code($codigo); echo json_encode($dados); exit; }
 
 // Essa página responde JSON, não HTML, então não dá pra usar exigir_login()
-// (que redireciona para login.php) — aqui o certo é devolver um erro 401
+// (que redireciona para login.php) - aqui o certo é devolver um erro 401
 // e deixar o JS decidir o que fazer com isso.
 if (empty($_SESSION['jogador_id'])) responder(['erro' => 'Faça login para jogar.'], 401);
 $jogadorId = $_SESSION['jogador_id'];
@@ -62,7 +62,7 @@ function pontos($mao) {
 function eh_21_natural($mao) { return count($mao) === 2 && pontos($mao) === 21; }
 
 // Monta o JSON que o navegador recebe depois de cada jogada. Enquanto a mão
-// não acabou ($fim == null), a 2ª carta do dealer vira uma carta "?" — é
+// não acabou ($fim == null), a 2ª carta do dealer vira uma carta "?" - é
 // assim que o jogo esconde a carta escondida do dealer sem o JS nunca
 // chegar a receber o valor real por engano.
 function estado($m, $fim = null) {
@@ -100,7 +100,7 @@ function finalizar($pdo, $jogadorId, $m) {
         ->execute([$jogadorId, $m['mesa_id'], $aposta, $res, $pj, $pd, $var]);
     $pdo->commit();
 
-    // A mão acabou, então limpa da sessão — a próxima "iniciar" começa do zero.
+    // A mão acabou, então limpa da sessão - a próxima "iniciar" começa do zero.
     unset($_SESSION['mao']);
     $saldo = $pdo->prepare('SELECT saldo FROM jogadores WHERE id = ?');
     $saldo->execute([$jogadorId]);
@@ -124,7 +124,7 @@ if ($acao === 'iniciar') {
     $st->execute([$jogadorId]);
     $saldo = (int)$st->fetchColumn();
 
-    // A aposta que chega do navegador não é confiável — ela é validada aqui
+    // A aposta que chega do navegador não é confiável - ela é validada aqui
     // de novo contra os limites da mesa e o saldo real do banco, mesmo que
     // o campo do formulário já tenha min/max. Assim ninguém aposta mais
     // fichas do que tem só editando o HTML.
@@ -144,7 +144,7 @@ if ($acao === 'iniciar') {
 
     // 21 natural de qualquer lado encerra a mão na hora
     if (eh_21_natural($m['jogador']) || eh_21_natural($m['dealer'])) responder(finalizar($pdo, $jogadorId, $m));
-    // Guarda a mão na sessão — é isso que deixa "pedir"/"parar" continuarem
+    // Guarda a mão na sessão - é isso que deixa "pedir"/"parar" continuarem
     // de onde essa mão parou, mesmo que o navegador recarregue a página.
     $_SESSION['mao'] = $m;
     responder(estado($m));
@@ -161,7 +161,7 @@ if ($acao === 'pedir') {
         if (pontos($m['jogador']) === 21) {   // fez 21: o dealer joga automaticamente
             while (pontos($m['dealer']) < 17) $m['dealer'][] = array_pop($m['baralho']);
         }
-        // Passou de 21 (perdeu) ou fez 21 (dealer já jogou acima) — a mão
+        // Passou de 21 (perdeu) ou fez 21 (dealer já jogou acima) - a mão
         // termina aqui, não dá pra pedir mais carta nos dois casos.
         responder(finalizar($pdo, $jogadorId, $m));
     }

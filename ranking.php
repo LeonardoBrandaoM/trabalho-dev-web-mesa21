@@ -16,7 +16,7 @@ $sql = "SELECT j.nome, j.saldo,
         LEFT JOIN partidas p ON p.jogador_id = j.id";
 $params = [];
 // Busca opcional por nome. Monta o WHERE só quando precisa, mas o valor
-// continua indo como parâmetro do prepare — nunca concatenado na SQL.
+// continua indo como parâmetro do prepare - nunca concatenado na SQL.
 if ($busca !== '') { $sql .= ' WHERE j.nome LIKE ?'; $params[] = "%$busca%"; }
 $sql .= ' GROUP BY j.id, j.nome, j.saldo ORDER BY j.saldo DESC LIMIT 50';
 $st = $pdo->prepare($sql);
@@ -34,7 +34,7 @@ $titulo = 'Ranking'; require 'partials/header.php';
   <tbody>
   <?php foreach ($linhas as $i => $l): ?>
     <tr><td><?= $i + 1 ?></td><td><?= e($l['nome']) ?></td><td><i class="bi bi-coin text-warning"></i> <?= $l['saldo'] ?></td><td><?= $l['maos'] ?></td>
-        <td><?= (int)$l['vitorias'] ?></td><td><?= $l['maos'] ? round($l['vitorias'] / $l['maos'] * 100) . '%' : '—' ?></td></tr>
+        <td><?= (int)$l['vitorias'] ?></td><td><?= $l['maos'] ? round($l['vitorias'] / $l['maos'] * 100) . '%' : '-' ?></td></tr>
   <?php endforeach; ?>
   <?php if (!$linhas): ?><tr><td colspan="6">Nenhum jogador encontrado.</td></tr><?php endif; ?>
   </tbody>

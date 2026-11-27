@@ -12,7 +12,7 @@ $id = $_SESSION['jogador_id'];
 $msg = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['recarregar'])) {
-        // UPDATE: recomeçar com 1000 fichas — útil se o jogador zerar o saldo
+        // UPDATE: recomeçar com 1000 fichas - útil se o jogador zerar o saldo
         $pdo->prepare('UPDATE jogadores SET saldo = 1000 WHERE id = ?')->execute([$id]);
         $msg = 'Saldo reiniciado para 1000 fichas.';
     } elseif (trim($_POST['nome'] ?? '') !== '') {

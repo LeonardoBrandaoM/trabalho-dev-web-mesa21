@@ -3,7 +3,7 @@
  * jogar.php
  * Monta a mesa de jogo (HTML) só com a "casca": os divs onde as cartas vão
  * entrar, o painel de aposta e o painel de ações. Quem mexe de verdade no
- * jogo é o js/jogo.js, conversando com api/jogo.php — esta página não tem
+ * jogo é o js/jogo.js, conversando com api/jogo.php - esta página não tem
  * nenhuma regra do 21, só prepara a tela e repassa o id da mesa pro JS.
  */
 require 'config.php';
@@ -15,7 +15,7 @@ if (!$mesa) { header('Location: mesas.php'); exit; } // mesa inexistente ou id i
 $st = $pdo->prepare('SELECT saldo FROM jogadores WHERE id = ?');
 $st->execute([$_SESSION['jogador_id']]);
 $saldo = $st->fetchColumn();
-$titulo = 'Jogar — ' . $mesa['nome']; require 'partials/header.php';
+$titulo = 'Jogar - ' . $mesa['nome']; require 'partials/header.php';
 ?>
 <div class="d-flex justify-content-between align-items-center mb-3">
   <div class="d-flex align-items-center gap-3">
