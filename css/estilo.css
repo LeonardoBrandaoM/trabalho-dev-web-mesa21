@@ -1,0 +1,21 @@
+/*
+ * css/estilo.css
+ * Pequenos ajustes por cima do Bootstrap (que já cuida do layout e da
+ * responsividade) e o visual da mesa de jogo: o feltro, as cartas e a
+ * animação de quando uma carta é distribuída. As cartas são só <div>s
+ * estilizados, sem nenhuma imagem.
+ */
+
+.card { background: #1f1f1f; color: #eee; border-color: #333; } /* cards do Bootstrap no tom escuro do site */
+.feltro { border-radius: 24px; padding: 24px; min-height: 420px; box-shadow: inset 0 0 40px rgba(0,0,0,.5); } /* a mesa onde o jogo acontece */
+.mao { display: flex; gap: 10px; flex-wrap: wrap; min-height: 120px; } /* fileira de cartas do jogador ou do dealer */
+
+/* a carta em si: retângulo branco com o valor no canto e o naipe no meio */
+.carta { width: 72px; height: 104px; background: #fff; color: #111; border-radius: 8px; padding: 6px;
+         font-weight: bold; font-size: 20px; display: flex; flex-direction: column; justify-content: space-between;
+         box-shadow: 0 3px 8px rgba(0,0,0,.4); animation: entrar .25s ease-out; }
+.carta .naipe { font-size: 30px; text-align: center; }
+.carta.vermelha { color: #c0392b; } /* copas e ouros ficam vermelhos, como no baralho de verdade */
+.carta.virada { background: repeating-linear-gradient(45deg, #8b1a1a 0 8px, #a52a2a 8px 16px); } /* verso da carta escondida do dealer */
+@keyframes entrar { from { transform: translateY(-20px); opacity: 0; } to { transform: none; opacity: 1; } } /* cada carta "cai" suavemente ao aparecer */
+.cor-amostra { display: inline-block; width: 18px; height: 18px; border-radius: 4px; vertical-align: middle; } /* bolinha de prévia da cor do feltro */
